@@ -240,6 +240,8 @@ if __name__ == "__main__":
 
     from tqdm import tqdm
 
+import utils.transport
+import utils.session
     with ThreadPoolExecutor(max_workers=16) as executor:
         futures = [executor.submit(test, line) for line in f]
         for future in tqdm(as_completed(futures), total=len(futures)):
